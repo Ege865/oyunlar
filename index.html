@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Oyunlar</title>
+  <meta name="description" content="Tarayıcıda oynanan iki oyun: Mount Ridge Bikepark ve Alpenglühen.">
+  <style>
+    :root {
+      --bg: #f2f1ed;
+      --ink: #161616;
+      --muted: #77756f;
+    }
+    * { box-sizing: border-box; margin: 0; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font: 400 16px/1.4 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    main {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 56px 32px 40px;
+      flex: 1;
+    }
+    h1 {
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: 0;
+      margin-bottom: 40px;
+    }
+    .games {
+      list-style: none;
+      padding: 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+    }
+    .game a {
+      display: block;
+      color: inherit;
+      text-decoration: none;
+    }
+    .shot {
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background: #ddd9d1;
+      border-radius: 4px;
+    }
+    .shot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform .6s cubic-bezier(.2, .7, .2, 1);
+    }
+    .game a:hover .shot img { transform: scale(1.025); }
+    .name {
+      display: block;
+      margin-top: 14px;
+      font-size: 17px;
+      font-weight: 500;
+    }
+    .game a:focus-visible { outline: none; }
+    .game a:focus-visible .shot { outline: 2px solid var(--ink); outline-offset: 4px; }
+    footer {
+      max-width: 1240px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 0 32px 32px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    @media (max-width: 720px) {
+      main { padding: 32px 20px 32px; }
+      h1 { margin-bottom: 24px; }
+      .games { grid-template-columns: 1fr; gap: 28px; }
+      footer { padding: 0 20px 24px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .shot img { transition: none; }
+      .game a:hover .shot img { transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Oyunlar</h1>
+    <ul class="games">
+      <li class="game">
+        <a href="bikepark/">
+          <div class="shot"><img src="img/bikepark.jpg" width="1440" height="810" alt="Mount Ridge Bikepark: çakıllı bir parkurda inişe geçen bisikletçi"></div>
+          <span class="name">Mount Ridge Bikepark</span>
+        </a>
+      </li>
+      <li class="game">
+        <a href="kayak/">
+          <div class="shot"><img src="img/kayak.jpg" width="1440" height="810" alt="Alpenglühen: karlı pistte kayak yapan oyuncu"></div>
+          <span class="name">Alpenglühen</span>
+        </a>
+      </li>
+    </ul>
+  </main>
+  <footer>Klavyeli bir bilgisayarda, güncel bir tarayıcıyla oynanması önerilir.</footer>
+</body>
+</html>
